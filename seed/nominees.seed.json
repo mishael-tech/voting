@@ -1,0 +1,412 @@
+{
+  "election": {
+    "slug": "love-and-money-2026",
+    "title": "Love & Money Awards 2026"
+  },
+  "categories": [
+    {
+      "slug": "most-influential-male",
+      "title": "Most Influential (Male)",
+      "award": "Most Influential",
+      "division": "male",
+      "award_order": 1,
+      "sort_order": 1,
+      "nominees": [
+        {
+          "name": "Emmanuel Donny",
+          "sort_order": 1
+        },
+        {
+          "name": "Overcomer Ekweli",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-influential-female",
+      "title": "Most Influential (Female)",
+      "award": "Most Influential",
+      "division": "female",
+      "award_order": 1,
+      "sort_order": 2,
+      "nominees": [
+        {
+          "name": "Chiamaka Ufo",
+          "sort_order": 1
+        },
+        {
+          "name": "Precious Anekwe",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "entrepreneur-of-the-year-male",
+      "title": "Entrepreneur of the Year (Male)",
+      "award": "Entrepreneur of the Year",
+      "division": "male",
+      "award_order": 2,
+      "sort_order": 3,
+      "nominees": [
+        {
+          "name": "Nworie Samuel",
+          "sort_order": 1
+        },
+        {
+          "name": "Samuel Promise",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "entrepreneur-of-the-year-female",
+      "title": "Entrepreneur of the Year (Female)",
+      "award": "Entrepreneur of the Year",
+      "division": "female",
+      "award_order": 2,
+      "sort_order": 4,
+      "nominees": [
+        {
+          "name": "Rose Anyawu",
+          "sort_order": 1
+        },
+        {
+          "name": "Queen Kokoma Bassey",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "best-dressed-male",
+      "title": "Best Dressed (Male)",
+      "award": "Best Dressed",
+      "division": "male",
+      "award_order": 3,
+      "sort_order": 5,
+      "nominees": [
+        {
+          "name": "Chidera Oha",
+          "sort_order": 1
+        },
+        {
+          "name": "King David Onumajuru",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "best-dressed-female",
+      "title": "Best Dressed (Female)",
+      "award": "Best Dressed",
+      "division": "female",
+      "award_order": 3,
+      "sort_order": 6,
+      "nominees": [
+        {
+          "name": "Chiamaka Ufo",
+          "sort_order": 1
+        },
+        {
+          "name": "Miracle Agah",
+          "sort_order": 2
+        },
+        {
+          "name": "Success Nnaemeka",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "slug": "most-jovial-male",
+      "title": "Most Jovial (Male)",
+      "award": "Most Jovial",
+      "division": "male",
+      "award_order": 4,
+      "sort_order": 7,
+      "nominees": [
+        {
+          "name": "Miracle Chukwu",
+          "sort_order": 1
+        },
+        {
+          "name": "Overcomer Ekweli",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-jovial-female",
+      "title": "Most Jovial (Female)",
+      "award": "Most Jovial",
+      "division": "female",
+      "award_order": 4,
+      "sort_order": 8,
+      "nominees": [
+        {
+          "name": "Mercy Chukwuemka",
+          "sort_order": 1
+        },
+        {
+          "name": "Ada Igwe",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-punctual-male",
+      "title": "Most Punctual (Male)",
+      "award": "Most Punctual",
+      "division": "male",
+      "award_order": 5,
+      "sort_order": 9,
+      "nominees": [
+        {
+          "name": "Overcomer Ekweli",
+          "sort_order": 1
+        },
+        {
+          "name": "Miracle Chukwu",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-punctual-female",
+      "title": "Most Punctual (Female)",
+      "award": "Most Punctual",
+      "division": "female",
+      "award_order": 5,
+      "sort_order": 10,
+      "nominees": [
+        {
+          "name": "Anekwe Precious",
+          "sort_order": 1
+        },
+        {
+          "name": "Ogochukwu Nwako",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-outstanding-male",
+      "title": "Most Outstanding (Male)",
+      "award": "Most Outstanding",
+      "division": "male",
+      "award_order": 6,
+      "sort_order": 11,
+      "nominees": [
+        {
+          "name": "Chidera Oha",
+          "sort_order": 1
+        },
+        {
+          "name": "Emmanuel Donny",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-outstanding-female",
+      "title": "Most Outstanding (Female)",
+      "award": "Most Outstanding",
+      "division": "female",
+      "award_order": 6,
+      "sort_order": 12,
+      "nominees": [
+        {
+          "name": "Queen Kokoma Bassey",
+          "sort_order": 1
+        },
+        {
+          "name": "Mmesoma Nwokoye",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "best-dancer-male",
+      "title": "Best Dancer (Male)",
+      "award": "Best Dancer",
+      "division": "male",
+      "award_order": 7,
+      "sort_order": 13,
+      "nominees": [
+        {
+          "name": "Daniel Dansachi",
+          "sort_order": 1
+        },
+        {
+          "name": "Ugwu Raphael",
+          "sort_order": 2
+        },
+        {
+          "name": "Samuel Promise",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "slug": "best-dancer-female",
+      "title": "Best Dancer (Female)",
+      "award": "Best Dancer",
+      "division": "female",
+      "award_order": 7,
+      "sort_order": 14,
+      "nominees": [
+        {
+          "name": "Loveth Okonkwo",
+          "sort_order": 1
+        },
+        {
+          "name": "Mercy Chukwuemka",
+          "sort_order": 2
+        }
+      ]
+    },
+    {
+      "slug": "most-supportive-youth-male",
+      "title": "Most Supportive Youth (Male)",
+      "award": "Most Supportive Youth",
+      "division": "male",
+      "award_order": 8,
+      "sort_order": 15,
+      "nominees": [
+        {
+          "name": "Emmanuel Donny",
+          "sort_order": 1
+        },
+        {
+          "name": "Chidera Oha",
+          "sort_order": 2
+        },
+        {
+          "name": "Nworie Paulinus",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "slug": "most-supportive-youth-female",
+      "title": "Most Supportive Youth (Female)",
+      "award": "Most Supportive Youth",
+      "division": "female",
+      "award_order": 8,
+      "sort_order": 16,
+      "nominees": [
+        {
+          "name": "Rose Anyanwu",
+          "sort_order": 1
+        },
+        {
+          "name": "Anekwe Precious",
+          "sort_order": 2
+        },
+        {
+          "name": "Queen Kokoma Bassey",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "slug": "outspoken-male",
+      "title": "Outspoken (Male)",
+      "award": "Outspoken",
+      "division": "male",
+      "award_order": 9,
+      "sort_order": 17,
+      "nominees": [
+        {
+          "name": "Ejimofor Samuel",
+          "sort_order": 1
+        },
+        {
+          "name": "Onumajuru King David",
+          "sort_order": 2
+        },
+        {
+          "name": "Miracle Chukwu",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "slug": "outspoken-female",
+      "title": "Outspoken (Female)",
+      "award": "Outspoken",
+      "division": "female",
+      "award_order": 9,
+      "sort_order": 18,
+      "nominees": [
+        {
+          "name": "Success Nnaemka",
+          "sort_order": 1
+        },
+        {
+          "name": "Mercy Chukwuemka",
+          "sort_order": 2
+        },
+        {
+          "name": "Chiamaka Ufo",
+          "sort_order": 3
+        },
+        {
+          "name": "Miss Joshua Iyeneomi",
+          "sort_order": 4
+        }
+      ]
+    },
+    {
+      "slug": "most-reserved-male",
+      "title": "Most Reserved (Male)",
+      "award": "Most Reserved",
+      "division": "male",
+      "award_order": 10,
+      "sort_order": 19,
+      "nominees": [
+        {
+          "name": "Prince",
+          "sort_order": 1
+        },
+        {
+          "name": "Godsfavour Nwachukwu",
+          "sort_order": 2
+        },
+        {
+          "name": "Kosisochukwu Nwankwi",
+          "sort_order": 3
+        }
+      ]
+    },
+    {
+      "slug": "most-reserved-female",
+      "title": "Most Reserved (Female)",
+      "award": "Most Reserved",
+      "division": "female",
+      "award_order": 10,
+      "sort_order": 20,
+      "nominees": [
+        {
+          "name": "Mercy Onwe",
+          "sort_order": 1
+        },
+        {
+          "name": "Precious Anekwe",
+          "sort_order": 2
+        },
+        {
+          "name": "Okoye Munachi",
+          "sort_order": 3
+        },
+        {
+          "name": "Onyinye Maduabuchi",
+          "sort_order": 4
+        },
+        {
+          "name": "Ijeoma",
+          "sort_order": 5
+        }
+      ]
+    }
+  ]
+}

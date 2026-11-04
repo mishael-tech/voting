@@ -1,0 +1,16 @@
+# Optional. Only needed on Supabase's free tier, which pauses projects after ~7 days idle.
+# Set the repository variable HEALTH_URL (e.g. https://your-app.vercel.app/api/health) to enable.
+# The app never depends on this for correctness.
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *" # every 3 days
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: ${{ vars.HEALTH_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --retry 3 --max-time 30 "${{ vars.HEALTH_URL }}"

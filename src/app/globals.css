@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Warm, celebratory palette: deep wine with a gold accent. --accent is overridden per
+   election from Settings (see BrandStyle). */
+:root {
+  --bg: #fbf6f2;
+  --surface: #ffffff;
+  --surface-2: #f6edf0;
+  --text: #22141b;
+  --muted: #6b5761;
+  --border: #e4d5dc;
+  --wine: #4a0f2c;
+  --wine-2: #6d1a42;
+  --gold: #d4a537;
+  --accent: #7a1e48;
+  --accent-ink: #ffffff;
+  --ring: var(--accent);
+  --accent-soft: color-mix(in oklab, var(--accent) 10%, var(--surface));
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --success: #067647;
+  --success-soft: #ecfdf3;
+  --warning: #93370d;
+  --warning-soft: #fffaeb;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #140a10;
+    --surface: #1f121a;
+    --surface-2: #2b1923;
+    --text: #f7eef2;
+    --muted: #c3aeb8;
+    --border: #3d2833;
+    --ring: color-mix(in oklab, var(--accent) 45%, white);
+    --accent-soft: color-mix(in oklab, var(--accent) 28%, var(--surface));
+    --danger: #fda29b;
+    --danger-soft: #3a1512;
+    --success: #75e0a7;
+    --success-soft: #0f2b1d;
+    --warning: #fec84b;
+    --warning-soft: #33240a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-wine: var(--wine);
+  --color-wine-2: var(--wine-2);
+  --color-gold: var(--gold);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Brand header band used on voter screens. */
+.brand-band {
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--gold) 30%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--wine-2), var(--wine));
+  color: #fff;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 0.75rem;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 180ms ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-sheet {
+  animation: slide-up 200ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade {
+  animation: fade-in 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Safe area for the sticky thumb-zone bar. */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
