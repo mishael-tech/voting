@@ -12,6 +12,7 @@ const MESSAGES: Record<string, string> = {
   void: "This code is no longer valid.",
   rate_limited: "Too many tries. Please wait a few minutes and try again.",
   device_used: "This device has already voted. Thank you!",
+  preview_unavailable: "This preview link isn't active any more. Ask the committee for the current link.",
   no_election: "Voting isn't set up yet.",
   network: "We couldn't reach the server. Check your connection and try again.",
   server: "Something went wrong on our side. Please try again.",
@@ -25,6 +26,7 @@ export function Entry({
   prefill,
   categoryCount,
   preview,
+  previewToken,
   resumable,
 }: {
   mode: "code" | "link";
@@ -32,6 +34,7 @@ export function Entry({
   prefill: string;
   categoryCount: number;
   preview: boolean;
+  previewToken?: string | null;
   resumable: boolean;
 }) {
   const router = useRouter();
@@ -109,7 +112,7 @@ export function Entry({
       <Card className="space-y-4 shadow-lg">
         <h2 className="text-lg font-extrabold">Preview the ballot</h2>
         <p className="text-sm text-muted">See exactly what voters see. Preview never records votes.</p>
-        <Button size="lg" className="w-full" disabled={busy} onClick={() => start({ preview: true })}>
+        <Button size="lg" className="w-full" disabled={busy} onClick={() => start(previewToken ? { preview: true, previewToken } : { preview: true })}>
           {busy ? "Starting…" : "Start preview"}
         </Button>
         {error && <Alert tone="danger">{error}</Alert>}

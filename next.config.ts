@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   serverExternalPackages: ["@node-rs/argon2", "postgres"],
+  // The app serves photos directly (already resized in the browser), so Next's image optimizer
+  // isn't used. Turning it off keeps /_next/image (the source of several past advisories) unused.
+  images: { unoptimized: true },
   experimental: {
     serverActions: { bodySizeLimit: "1mb" },
   },

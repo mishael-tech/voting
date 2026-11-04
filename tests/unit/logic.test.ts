@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { accentReport, contrast, inkFor } from "@/lib/color";
-import { votingStatus } from "@/lib/election";
+import { previewTokenMatches, votingStatus } from "@/lib/election";
 import { computeCategoryResult } from "@/lib/tally";
 import { formatWAT, fromWATInput, toWATInput } from "@/lib/time";
 import { accessSchema, batchSchema, bulkNomineesSchema, submitSchema } from "@/lib/validation";
@@ -94,6 +94,16 @@ describe("voting status (computed from timestamps)", () => {
     [{ opensAt: null, closesAt: null, isPaused: false }, "unscheduled"],
   ] as const)("%o → %s", (w, s) => {
     expect(votingStatus(w, now)).toBe(s);
+  });
+});
+
+describe("shareable preview link", () => {
+  it("matches only the current token", () => {
+    expect(previewTokenMatches({ previewToken: "abc123def456ghi789" }, "abc123def456ghi789")).toBe(true);
+    expect(previewTokenMatches({ previewToken: "abc123def456ghi789" }, "abc123def456ghi780")).toBe(false);
+    expect(previewTokenMatches({ previewToken: "abc123def456ghi789" }, "abc")).toBe(false);
+    expect(previewTokenMatches({ previewToken: null }, "abc123def456ghi789")).toBe(false); // link turned off
+    expect(previewTokenMatches({ previewToken: "abc123def456ghi789" }, undefined)).toBe(false);
   });
 });
 

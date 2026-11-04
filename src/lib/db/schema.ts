@@ -55,6 +55,8 @@ export const elections = pgTable(
     showVoteCountsOnReveal: boolean("show_vote_counts_on_reveal").notNull().default(false),
     linkMaxBallotsPerIpPerHour: integer("link_max_ballots_per_ip_per_hour").notNull().default(0),
     codePrefix: text("code_prefix").notNull().default("LM"),
+    /** Secret for the shareable no-save preview link (/vote?preview=<token>). Null = link turned off. */
+    previewToken: text("preview_token").unique(),
     createdAt: ts("created_at").notNull().defaultNow(),
     updatedAt: ts("updated_at").notNull().defaultNow(),
   },

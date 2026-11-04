@@ -1,5 +1,6 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { audit } from "../../audit";
@@ -27,6 +28,35 @@ export async function createDefaultElectionAction(): Promise<ActionResult> {
   await audit(me.id, "settings.changed", { created: "election" });
   refresh();
   return okResult();
+}
+
+/**
+ * Creates (or replaces) the shareable preview link. Anyone with it can walk through the ballot
+ * without signing in; nothing they pick is saved. Replacing it makes the old link stop working.
+ */
+export async function createPreviewLinkAction(): Promise<ActionResult<{ token: string }>> {
+  const ctx = await adminContext();
+  if (!ctx.ok) return errResult(ctx.error);
+  const token = randomBytes(16).toString("base64url");
+  await getDb()
+    .update(schema.elections)
+    .set({ previewToken: token, updatedAt: new Date() })
+    .where(eq(schema.elections.id, ctx.election.id));
+  await audit(ctx.me.id, "settings.changed", { section: "preview_link", action: ctx.election.previewToken ? "replaced" : "created" });
+  revalidatePath("/admin/vote", "layout");
+  return okResult({ token });
+}
+
+export async function disablePreviewLinkAction(): Promise<ActionResult> {
+  const ctx = await adminContext();
+  if (!ctx.ok) return errResult(ctx.error);
+  await getDb()
+    .update(schema.elections)
+    .set({ previewToken: null, updatedAt: new Date() })
+    .where(eq(schema.elections.id, ctx.election.id));
+  await audit(ctx.me.id, "settings.changed", { section: "preview_link", action: "turned_off" });
+  revalidatePath("/admin/vote", "layout");
+  return okResult(undefined, "Preview link turned off. The old link no longer works.");
 }
 
 export async function setPausedAction(paused: boolean): Promise<ActionResult> {

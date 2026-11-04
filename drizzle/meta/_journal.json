@@ -15,6 +15,13 @@
       "when": 1793736174982,
       "tag": "0001_category_groups",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793784494973,
+      "tag": "0002_preview_link",
+      "breakpoints": true
     }
   ]
 }

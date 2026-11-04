@@ -15,6 +15,14 @@ export function votingStatus(e: Window, now = new Date()): VotingStatus {
   return "open";
 }
 
+/** True when `token` matches the election's shareable preview link (constant-time compare). */
+export function previewTokenMatches(e: Pick<Election, "previewToken">, token: string | null | undefined): boolean {
+  if (!e.previewToken || !token || token.length !== e.previewToken.length) return false;
+  let diff = 0;
+  for (let i = 0; i < token.length; i++) diff |= token.charCodeAt(i) ^ e.previewToken.charCodeAt(i);
+  return diff === 0;
+}
+
 export function resultsUnlocked(e: Pick<Election, "closesAt">, now = new Date()): boolean {
   return !!e.closesAt && now >= e.closesAt;
 }

@@ -2,3 +2,8 @@ allowBuilds:
   "@tailwindcss/oxide": true
   esbuild: true
   sharp: true
+# Force patched versions of packages pulled in by next and @vercel/blob (security advisories).
+overrides:
+  "postcss@<8.5.23": "8.5.31"
+  "sharp@<0.35.5": "0.35.5"
+  "zod@<4.6.6": "4.6.7"

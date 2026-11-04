@@ -10,6 +10,7 @@ import { getActiveElection, getBallot, votingStatus, type VotingStatus } from "@
 import { getTurnout } from "@/lib/results";
 import { formatWAT } from "@/lib/time";
 import { CreateElectionButton, VotingControls } from "./OverviewActions";
+import { PreviewLinkCard } from "./PreviewLinkCard";
 import { TurnoutCard } from "./TurnoutCard";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -118,6 +119,8 @@ export default async function OverviewPage() {
 
         <TurnoutCard initial={{ status, turnout }} accessMode={mode} />
       </div>
+
+      <PreviewLinkCard token={election.previewToken} appUrl={process.env.NEXT_PUBLIC_APP_URL ?? ""} />
 
       <Card>
         <h2 className="font-extrabold">Pre-flight checklist</h2>

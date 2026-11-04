@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import { getAdmin } from "@/lib/admin/auth";
 import { normalizeCode } from "@/lib/code-format";
 import { getDb, schema } from "@/lib/db";
-import { getActiveElection, votingStatus } from "@/lib/election";
+import { getActiveElection, previewTokenMatches, votingStatus } from "@/lib/election";
 import { clientIp, hashIp } from "@/lib/ip";
 import { hitLimit, LIMITS, peekLimit } from "@/lib/rate-limit";
 import { sessionRequestSchema } from "@/lib/validation";
@@ -36,10 +36,20 @@ export async function POST(req: Request) {
   if (!election) return err("no_election", 404);
   const jar = await cookies();
 
-  // Admin preview: a sandbox session that never writes votes.
+  // Preview: a sandbox session that never writes votes. Allowed for a signed-in admin,
+  // or for anyone holding the election's shareable preview link.
   if (body.data.preview) {
-    const admin = await getAdmin();
-    if (!admin) return err("unauthorized", 401);
+    const viaLink = previewTokenMatches(election, body.data.previewToken);
+    if (!viaLink && !(await getAdmin())) {
+      if (body.data.previewToken) {
+        // Count wrong link tokens like wrong codes, so links can't be guessed.
+        const key = `code_attempt:${hashIp(clientIp(req.headers))}`;
+        const { count } = await peekLimit(key, LIMITS.codeAttempt.windowSec);
+        if (count >= LIMITS.codeAttempt.max) return err("rate_limited", 429);
+        await hitLimit(key, LIMITS.codeAttempt.windowSec);
+      }
+      return err("preview_unavailable", 403);
+    }
     const s = { e: election.id, p: 1 as const };
     const token = await signVoteSession(s);
     jar.set(VOTE_COOKIE, token, voteCookieOptions());

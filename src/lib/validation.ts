@@ -6,6 +6,8 @@ export const sessionRequestSchema = z.object({
   code: z.string().max(40).optional(),
   deviceToken: z.string().uuid().optional(),
   preview: z.boolean().optional(),
+  /** Token from a shareable preview link (/vote?preview=<token>). */
+  previewToken: z.string().min(10).max(64).optional(),
 });
 
 export const pickSchema = z.object({ categoryId: uuid, nomineeId: uuid });
